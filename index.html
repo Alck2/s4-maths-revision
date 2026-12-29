@@ -1,7 +1,25 @@
 <!doctype html><html lang="en"><meta name="description" content="Work through 224 S4 Mathematics revision questions with Cantonese explanations, Traditional Chinese subtitles and step-by-step playback."><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>S4 Mathematics · Revision Exercises</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0e192a;color:#eef5ff;font:16px/1.45 "Segoe UI",sans-serif}main{width:min(1630px,96%);margin:2vh auto}h1{margin:0 0 18px;font-weight:600;font-size:clamp(24px,2.2vw,38px)}small{color:#8de0cd;font-weight:650;letter-spacing:2px}nav,.steps{display:flex;flex-wrap:wrap;gap:8px}nav{margin-bottom:16px}button{background:#17263a;color:inherit;border:1px solid #344760;border-radius:9px;font:inherit;text-align:left;padding:9px 14px;cursor:pointer}button:hover,button:focus-visible{border-color:#8de0cd;color:#99ecd7}button[aria-current=true]{background:#203e47;color:#9bf3dd;border-color:#75cdbd}nav button{flex:1 1 190px}nav b,span{color:#a6caff}article{display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,26%);gap:20px;align-items:start}video{width:100%;aspect-ratio:16/9;display:block;background:#101b2b;border:1px solid #31445a;border-radius:12px}aside{max-height:72vh;overflow:auto;border-radius:10px;background:#162438;scrollbar-color:#526b86 #162438}aside button{width:100%;display:flex;gap:12px;align-items:baseline;border-radius:0;border:0;border-bottom:1px solid #2d4056;font-size:15px}aside span{font-variant-numeric:tabular-nums}aside strong{display:block;color:#ffce91;padding:10px 14px;background:#21344c}h2{font-size:20px;margin:16px 0 10px}p{margin:10px 0;color:#aec0d7}#error{color:#ffce91}.steps button{font-size:15px} @media(max-width:900px){article{display:block}aside{margin-top:16px;max-height:44vh}nav button{font-size:14px;flex-basis:40%;padding:6px}main{margin-top:10px}}
+*{box-sizing:border-box}body{margin:0;background:#0e192a;color:#eef5ff;font:16px/1.45 "Segoe UI",sans-serif}main{width:min(1630px,96%);margin:2vh auto}h1{margin:0 0 18px;font-weight:600;font-size:clamp(24px,2.2vw,38px)}small{color:#8de0cd;font-weight:650;letter-spacing:2px}.steps{display:flex;flex-wrap:wrap;gap:8px}button{background:#17263a;color:inherit;border:1px solid #344760;border-radius:9px;font:inherit;text-align:left;padding:9px 14px;cursor:pointer}button:hover,button:focus-visible{border-color:#8de0cd;color:#99ecd7}button[aria-current=true]{background:#203e47;color:#9bf3dd;border-color:#75cdbd}
+nav{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,clamp(8.6rem,24vw,11.5rem)),1fr));
+  grid-auto-rows:1fr;
+  gap:8px;
+  margin-bottom:16px
+}
+nav button{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:3px;
+  min-width:0;
+  overflow-wrap:anywhere;
+  line-height:1.35
+}
+nav button b{font-variant-numeric:tabular-nums}
+nav b,span{color:#a6caff}article{display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,26%);gap:20px;align-items:start}video{width:100%;aspect-ratio:16/9;display:block;background:#101b2b;border:1px solid #31445a;border-radius:12px}aside{max-height:72vh;overflow:auto;border-radius:10px;background:#162438;scrollbar-color:#526b86 #162438}aside button{width:100%;display:flex;gap:12px;align-items:baseline;border-radius:0;border:0;border-bottom:1px solid #2d4056;font-size:15px}aside span{font-variant-numeric:tabular-nums}aside strong{display:block;color:#ffce91;padding:10px 14px;background:#21344c}h2{font-size:20px;margin:16px 0 10px}p{margin:10px 0;color:#aec0d7}#error{color:#ffce91}.steps button{font-size:15px} @media(max-width:900px){article{display:block}aside{margin-top:16px;max-height:44vh}nav button{font-size:14px;padding:9px 10px}main{margin-top:10px}}
 dialog{background:#162438;color:#eef5ff;border:1px solid #426381;padding:0;border-radius:12px;width:min(1150px,96vw);max-height:90vh}dialog::backdrop{background:#081223dd}dialog header,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 0}dialog header{position:sticky;top:0;background:#162438;padding:12px 20px;justify-content:space-between}figure{margin:0;background:white;text-align:center;padding:20px}img{max-width:100%;height:auto}figcaption{color:#293b5a;font-weight:600;text-align:left;margin-bottom:20px}#read{color:#88e1cc}input{accent-color:#88e1cc;width:17px;height:17px;vertical-align:middle}footer{color:#cfdef2}footer button{padding:6px 12px}
 
 #review{background:#83dcce;color:#0d203a;font-weight:600}#review:disabled{display:none}
@@ -67,7 +85,7 @@ function loadChapter(i){
  }
  v.onloadedmetadata=null;v.src=m.path;sync(0)
 }
-lessons.forEach((m,i)=>{let b=button($('nav'),m.name,()=>loadChapter(i));let title=document.createElement('b');title.textContent='0'+(i+1)+'   ·   '+m.duration; b.prepend(document.createElement('br'));b.prepend(title)});
+lessons.forEach((m,i)=>{let b=button($('nav'),m.name,()=>loadChapter(i));let title=document.createElement('b');title.textContent=String(i+1).padStart(2,'0')+'   ·   '+m.duration; b.prepend(title)});
 function mode(partial){
  $('dialog figure:nth-of-type(2)').hidden=partial;
  $('#sofar').hidden=$('#currentNote').hidden=!partial;
